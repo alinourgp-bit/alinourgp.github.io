@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-whatsapp"></i> WhatsApp Tracker</h1>
+            <p>Track online status and last seen</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="phoneInput" placeholder="Enter phone number (+1234567890)" maxlength="15">
+            <button onclick="trackNumber()">
+                <i class="fas fa-search"></i> Track
+            </button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i> Tracking...
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="status-card">
+                <h3 id="phoneDisplay"></h3>
+                <div id="statusIcon" class="status-icon"></div>
+                <div id="statusText" class="status-text"></div>
+                <div id="lastSeen" class="last-seen hidden"></div>
+                <button id="refreshBtn" onclick="trackNumber()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
